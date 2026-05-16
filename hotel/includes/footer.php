@@ -18,7 +18,7 @@
             </div>
             <div class="footer-contact">
                 <h4>Contact</h4>
-                <p>📍 Avenue Habib Bourguiba, Tunis</p>
+                <p>📍 Djerba,Tunisie</p>
                 <p>📞 +216 71 000 000</p>
                 <p>✉ contact@legrandpalais.tn</p>
             </div>
