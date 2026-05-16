@@ -160,10 +160,10 @@ $chambres = $pdo->query("SELECT * FROM chambres ORDER BY created_at DESC")->fetc
     <style>
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; }
         .modal.active { display: flex; align-items: center; justify-content: center; }
-        .modal-content { background: white; padding: 30px; border-radius: 8px; width: 90%; max-width: 600px; }
+        .modal-content { background: white; color: var(--dark); padding: 30px; border-radius: 8px; width: 90%; max-width: 600px; }
         .form-group { margin-bottom: 15px; }
         .form-group label { display: block; margin-bottom: 5px; font-weight: 500; }
-        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit; color: var(--dark); background: white; }
         .form-group textarea { resize: vertical; min-height: 100px; }
         .checkbox-group { display: flex; align-items: center; gap: 10px; }
         .modal-footer { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
