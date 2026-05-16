@@ -8,17 +8,13 @@ class Database {
     private $pdo;
 
     private function __construct() {
-        $host = '127.0.0.1';
-        $user = 'root';
-        $pass = '';
-        $dbname = 'hotel_luxe';
-        $port = 3306;
+        require_once __DIR__ . '/../includes/database_config.php';
 
         try {
             $this->pdo = new PDO(
-                "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8",
-                $user,
-                $pass,
+                "mysql:host=" . DB_HOST . ";port=" . DB_PORT . ";dbname=" . DB_NAME . ";charset=utf8",
+                DB_USER,
+                DB_PASS,
                 [
                     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
