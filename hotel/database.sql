@@ -58,7 +58,21 @@ INSERT INTO chambres (nom, type, description, prix, capacite, image) VALUES
 
 -- Mot de passe admin : "admin123"
 INSERT INTO admins (username, password) VALUES
-('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
+('admin', '$2y$10$lde5jrKGS1zuktrHnv/iLORkwV22AO67EhjGhzEnKISbNpZaipMBW');
+
+-- Table des employés
+CREATE TABLE IF NOT EXISTS employes (
+    id              INT AUTO_INCREMENT PRIMARY KEY,
+    nom             VARCHAR(100) NOT NULL,
+    prenom          VARCHAR(100) NOT NULL,
+    email           VARCHAR(150) NOT NULL,
+    telephone       VARCHAR(20),
+    poste           VARCHAR(100) NOT NULL,
+    date_embauche   DATE NOT NULL,
+    salaire         DECIMAL(10,2) DEFAULT 0,
+    statut          ENUM('actif','inactif') DEFAULT 'actif',
+    created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
 
 -- Table des paiements
 CREATE TABLE IF NOT EXISTS paiements (

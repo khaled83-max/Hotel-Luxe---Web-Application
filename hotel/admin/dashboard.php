@@ -58,6 +58,10 @@ $reservations = $pdo->query("
         <span class="logo-ornament">Admin</span>
     </div>
     <ul class="nav-links">
+        <li><a href="dashboard.php" style="color:var(--gold);">Tableau de bord</a></li>
+        <li><a href="reservations.php">Réservations</a></li>
+        <li><a href="chambres.php">Chambres</a></li>
+        <li><a href="employes.php">Employés</a></li>
         <li><a href="../index.php">Site public</a></li>
         <li><a href="logout.php" style="color:#dc3545;">Déconnexion</a></li>
     </ul>
