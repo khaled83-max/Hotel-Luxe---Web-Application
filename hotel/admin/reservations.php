@@ -251,7 +251,7 @@ $ok_msg = isset($_GET['ok'], $messages[$_GET['ok']]) ? $messages[$_GET['ok']] : 
 <nav class="admin-nav">
     <div class="logo">✦ Admin</div>
     <div class="admin-nav-links">
-        <a href="dashboard.php"    class="nav-item">Dashboard</a>
+        <a href="dashboard.php"    class="nav-item">Tableaux de bord</a>
         <a href="reservations.php" class="nav-item active">Réservations</a>
         <a href="chambres.php"     class="nav-item">Chambres</a>
         <a href="employes.php"     class="nav-item">Employés</a>
