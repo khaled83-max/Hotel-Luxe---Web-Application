@@ -141,24 +141,7 @@ $ok_msg = isset($_GET['ok'], $messages[$_GET['ok']]) ? $messages[$_GET['ok']] : 
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/style.css">
     <style>
-        .admin-nav {
-            position: fixed; top:0; left:0; right:0; z-index:1000;
-            background: rgba(10,10,10,0.97);
-            border-bottom: 1px solid rgba(201,168,76,0.25);
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 0 40px; height: 64px;
-        }
-        .admin-nav .logo { font-family: var(--font-serif); font-size:18px; color:var(--gold-light); letter-spacing:3px; }
-        .admin-nav-links { display:flex; gap:6px; }
-        .nav-item {
-            padding: 8px 16px; font-size:11px; letter-spacing:2px; text-transform:uppercase;
-            color: var(--text-muted); border: 1px solid transparent;
-            transition: var(--transition); text-decoration:none;
-        }
-        .nav-item:hover  { color:var(--gold); border-color:rgba(201,168,76,0.3); }
-        .nav-item.active { color:var(--gold); border-color:rgba(201,168,76,0.5); background:rgba(201,168,76,0.05); }
-        .nav-item.danger { color:#dc3545; }
-        .nav-item.danger:hover { border-color:rgba(220,53,69,0.4); background:rgba(220,53,69,0.05); }
+
 
         .page-wrap { max-width:1400px; margin:0 auto; padding:84px 32px 60px; }
 
@@ -237,9 +220,6 @@ $ok_msg = isset($_GET['ok'], $messages[$_GET['ok']]) ? $messages[$_GET['ok']] : 
         .detail-val { color:var(--cream-light); font-family:var(--font-serif); font-size:16px; text-align:right; }
 
         @media(max-width:900px){
-            .admin-nav { padding:0 16px; }
-            .admin-nav-links { gap:2px; }
-            .nav-item { padding:6px 10px; font-size:10px; }
             .page-wrap { padding:80px 12px 40px; }
             .search-box { width:100%; margin-left:0; }
         }
@@ -247,17 +227,21 @@ $ok_msg = isset($_GET['ok'], $messages[$_GET['ok']]) ? $messages[$_GET['ok']] : 
 </head>
 <body>
 
-<!-- ── Navigation Admin ── -->
-<nav class="admin-nav">
-    <div class="logo">✦ Admin</div>
-    <div class="admin-nav-links">
-        <a href="dashboard.php"    class="nav-item">Tableaux de bord</a>
-        <a href="reservations.php" class="nav-item active">Réservations</a>
-        <a href="chambres.php"     class="nav-item">Chambres</a>
-        <a href="employes.php"     class="nav-item">Employés</a>
-        <a href="../index.php"     class="nav-item">Site public</a>
-        <a href="logout.php"       class="nav-item danger">Déconnexion</a>
+<!-- Nav Admin -->
+<nav class="navbar" style="position:fixed;">
+    <div class="nav-logo">
+        <span class="logo-ornament">✦</span>
+        <span class="logo-text">Le Grand Palais</span>
+        <span class="logo-ornament">Admin</span>
     </div>
+    <ul class="nav-links">
+        <li><a href="dashboard.php">Tableau de bord</a></li>
+        <li><a href="reservations.php" style="color:var(--gold);">Réservations</a></li>
+        <li><a href="chambres.php">Chambres</a></li>
+        <li><a href="employes.php">Employés</a></li>
+        <li><a href="../index.php">Site public</a></li>
+        <li><a href="logout.php" style="color:#dc3545;">Déconnexion</a></li>
+    </ul>
 </nav>
 
 <div class="page-wrap">
