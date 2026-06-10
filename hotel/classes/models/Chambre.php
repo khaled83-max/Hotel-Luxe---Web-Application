@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Modèle Chambre
+ * Modèle Chambre       Un modèle est une classe PHP qui représente une entité réelle de ton application — une chambre, une réservation, un paiement. C'est juste un objet qui porte des données, sans logique SQL.    
  */
 class Chambre {
     public $id;

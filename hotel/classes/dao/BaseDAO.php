@@ -2,7 +2,8 @@
 
 /**
  * Classe abstraite BaseDAO
- * Contient les méthodes communes pour tous les DAOs
+ * Contient les méthodes communes pour tous les DAOs de notre projet qui les autres sous claasse vont heritont //    C'est un pattern de conception (pas une technologie), une façon d'organiser son code.
+*Isoler tout le code SQL dans des classes dédiées, séparées du reste de l'application. //  DAO = Data Access Object
  */
 abstract class BaseDAO {
     protected $pdo;

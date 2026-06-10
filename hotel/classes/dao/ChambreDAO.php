@@ -10,7 +10,7 @@ class ChambreDAO extends BaseDAO {
     protected $table = 'chambres';
 
     /**
-     * Récupère toutes les chambres disponibles
+     * Récupère toutes les chambres disponibles   chambres disponibles triées par prix
      */
     public function getAllAvailable() {
         $stmt = $this->pdo->query("SELECT * FROM {$this->table} WHERE disponible = 1 ORDER BY prix ASC");
@@ -28,8 +28,8 @@ class ChambreDAO extends BaseDAO {
     }
 
     /**
-     * Récupère les chambres par type
-     */
+     * Récupère les chambres par type     filtre par type (simple, double, suite…)
+     */    
     public function getByType($type) {
         $stmt = $this->pdo->prepare("SELECT * FROM {$this->table} WHERE type = ? AND disponible = 1 ORDER BY prix ASC");
         $stmt->execute([$type]);
@@ -37,7 +37,7 @@ class ChambreDAO extends BaseDAO {
     }
 
     /**
-     * Ajoute une nouvelle chambre
+     * Ajoute une nouvelle chambre    INSERT via un objet Chambre
      */
     public function add(Chambre $chambre) {
         $sql = "INSERT INTO {$this->table} (nom, type, description, prix, capacite, disponible, amenities) 
@@ -55,7 +55,7 @@ class ChambreDAO extends BaseDAO {
     }
 
     /**
-     * Met à jour une chambre
+     * Met à jour une chambre       UPDATE via un objet Chambre
      */
     public function update(Chambre $chambre) {
         $sql = "UPDATE {$this->table} SET nom=?, type=?, description=?, prix=?, capacite=?, disponible=?, amenities=? WHERE id=?";
@@ -90,7 +90,7 @@ class ChambreDAO extends BaseDAO {
     }
 
     /**
-     * Récupère le prix total d'une réservation
+     * Récupère le prix total d'une réservation      calcule prix × nombre de nuits via DateTime::diff()
      */
     public function getPrixTotal($chambre_id, $date_arrivee, $date_depart) {
         $stmt = $this->pdo->prepare("SELECT prix FROM {$this->table} WHERE id = ?");
