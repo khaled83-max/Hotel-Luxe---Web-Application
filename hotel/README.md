@@ -16,13 +16,18 @@ A PHP and Javascript based web application for managing hotel room bookings, che
    - Run `database_patch.sql` to insert or update the admin credentials.
 3. **Configuration**
    - Rename `.env.example` to `.env` (if provided) or create a new `.env` file in the root directory.
-   - Update the `.env` file with your database credentials.
+   - Update the `.env` file with your database and SMTP credentials.
      ```env
      DB_HOST="127.0.0.1"
      DB_PORT=3306
      DB_USER="root"
      DB_PASS=""
      DB_NAME="hotel_luxe"
+
+     SMTP_HOST="smtp.gmail.com"
+     SMTP_PORT=587
+     SMTP_USER="your_email@gmail.com"
+     SMTP_PASS="your_app_password"
      ```
 4. **Run**
    - Host the application using XAMPP, WAMP, or any other PHP development server.
